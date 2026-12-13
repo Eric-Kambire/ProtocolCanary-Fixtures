@@ -282,7 +282,7 @@ def check_changelog(
         for fragment in fragments:
             fragment_path = Path(repo_root) / fragment
             try:
-                if not fragment_path.is_file() or not fragment_path.read_text(encoding="utf-8").strip():
+                if not fragment_path.is_file() or not fragment_path.read_text(encoding="utf-8-sig").strip():
                     empty_fragments.append(fragment)
             except (OSError, UnicodeDecodeError):
                 empty_fragments.append(fragment)

@@ -267,6 +267,22 @@ class TestCheckChangelogCoreRules(unittest.TestCase):
             )
             self.assertFalse(missing.passed)
 
+    def test_added_fragment_ignores_utf8_bom(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            fragment = root / CHANGELOG_FRAGMENT
+            fragment.parent.mkdir(parents=True)
+
+            for content, expected in (("  \n", False), ("- A tool change.\n", True)):
+                with self.subTest(content=content):
+                    fragment.write_text(content, encoding="utf-8-sig")
+                    result = check_changelog(
+                        ["tools/pack/pack.py", CHANGELOG_FRAGMENT],
+                        repo_root=root,
+                        added_fragments=[CHANGELOG_FRAGMENT],
+                    )
+                    self.assertEqual(result.passed, expected)
+
     def test_exempt_changes_only_pass_without_changelog(self) -> None:
         # Documentation only
         res1 = check_changelog(["docs/protocol-28.md", "README.md", "CONTRIBUTING.md"])

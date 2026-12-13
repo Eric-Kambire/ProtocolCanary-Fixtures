@@ -1,0 +1,1 @@
+- Reject changelog fragments that contain only a UTF-8 byte-order mark and whitespace.
